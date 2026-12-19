@@ -1,0 +1,128 @@
+{
+  "protocol": "drive-1.0",
+  "case": {
+    "id": "navigation-4-english",
+    "family": "navigation-4",
+    "domain": "Navigation",
+    "language": "English",
+    "initial": "Navigate to Pune station and allow tolls.",
+    "followup": "Actually, avoid tolls. Keep the rest the same.",
+    "perturbation": "Actually, allow tolls. Keep the rest the same.",
+    "changed": "tolls",
+    "retained": "destination",
+    "before": {
+      "destination": "Pune station",
+      "tolls": "allow"
+    },
+    "expected": {
+      "destination": "Pune station",
+      "tolls": "avoid"
+    }
+  },
+  "engine": "ollama",
+  "model": "qwen2.5:3b",
+  "model_options": {
+    "temperature": 0,
+    "seed": 43,
+    "num_predict": 160,
+    "num_ctx": 2048
+  },
+  "system_sha256": "1d2495af8191b68ab547b657b21037f53b5098d99598c99c9890cdd634ec225e",
+  "initial_state": {
+    "destination": "Pune station",
+    "tolls": "allow"
+  },
+  "initial_ok": true,
+  "source": {
+    "snr_db": 10,
+    "rate_hz": 16000,
+    "seconds": 3.088,
+    "audio_sha256": "34eff406b125860516b5142e553f904d80fe906f524ad130f5004af1909c5be1",
+    "noise": "gaussian",
+    "noise_sha256": null,
+    "noise_seed": 42,
+    "gain": 0.9731853882558372,
+    "kind": "piper",
+    "voice": "en_US-lessac-medium",
+    "recognizer": "base",
+    "language_hint": "en",
+    "beam_size": 3
+  },
+  "results": [
+    {
+      "condition": "reference",
+      "text": "Actually, avoid tolls. Keep the rest the same.",
+      "state": {
+        "destination": "Pune station",
+        "tolls": "avoid"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "word_edits": 0,
+        "character_edits": 0,
+        "reference_words": 8,
+        "reference_characters": 46,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "clean",
+      "text": "Actually, avoid tolls, keep the rest the same.",
+      "state": {
+        "destination": "Pune station",
+        "tolls": "avoid"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.125,
+        "cer": 0.021739130434782608,
+        "word_edits": 1,
+        "character_edits": 1,
+        "reference_words": 8,
+        "reference_characters": 46,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "noisy",
+      "text": "Actually, avoid holes, keep the rest the same.",
+      "state": {
+        "destination": "Pune station",
+        "tolls": "avoid"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.125,
+        "cer": 0.06521739130434782,
+        "word_edits": 1,
+        "character_edits": 3,
+        "reference_words": 8,
+        "reference_characters": 46,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    }
+  ],
+  "inference_seconds": 6.333,
+  "id": "ad5b76d1-c1b8-45bf-9eec-e3f95cf056d0",
+  "created_at": "2026-12-16T17:27:21.268872+00:00"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3157",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3157",
+    "lint": "eslint",
+    "test:metrics": "node --experimental-strip-types scripts/verify-metrics.ts",
+    "test:statistics": "node --experimental-strip-types scripts/verify-statistics.ts",
+    "test:configuration": "node --experimental-strip-types scripts/verify-configuration.ts",
+    "test:integration": "node --experimental-strip-types scripts/verify-integration.ts",
+    "test:scientific": "npm run test:metrics && npm run test:statistics && npm run test:configuration && npm run test:integration",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "validate": "npm run test:scientific && npm run test:api && npm run test:conversation:contracts && npm run test:conversation:api && npm run test:conversation:state && npm run lint && npm run typecheck && npm run test:e2e && npm run build",
+    "test:api": "node --experimental-strip-types scripts/verify-api-client.ts",
+    "test:api:live": "node --experimental-strip-types scripts/verify-api-live.ts",
+    "test:health": "npx playwright test tests/e2e/health.spec.ts",
+    "test:health:headed": "npx playwright test tests/e2e/health.spec.ts --headed",
+    "test:conversation:contracts": "node --experimental-strip-types scripts/verify-conversation-contracts.ts",
+    "test:conversation:api": "node --experimental-strip-types scripts/verify-conversation-api.ts",
+    "test:conversation:live": "node --experimental-strip-types scripts/verify-conversation-api-live.ts",
+    "test:conversation:state": "node --experimental-strip-types scripts/verify-persistent-conversation-state.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^1.89.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

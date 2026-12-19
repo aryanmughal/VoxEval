@@ -1,0 +1,31 @@
+{
+  "protocol": "drive-1.0",
+  "engine": "ollama",
+  "model": "qwen2.5:3b",
+  "snr": 10,
+  "source": "piper",
+  "recognizer": "base",
+  "cases": [
+    "navigation-1-english",
+    "navigation-2-english",
+    "navigation-3-english",
+    "navigation-4-english",
+    "climate-1-english",
+    "climate-2-english",
+    "climate-3-english",
+    "climate-4-english",
+    "music-1-english",
+    "music-2-english",
+    "music-3-english",
+    "music-4-english",
+    "weather-1-english",
+    "weather-2-english",
+    "weather-3-english",
+    "weather-4-english",
+    "calls-1-english",
+    "calls-2-english",
+    "calls-3-english",
+    "calls-4-english"
+  ],
+  "background_hash": null
+}

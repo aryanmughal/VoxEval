@@ -1,0 +1,128 @@
+{
+  "protocol": "drive-1.0",
+  "case": {
+    "id": "climate-2-english",
+    "family": "climate-2",
+    "domain": "Climate",
+    "language": "English",
+    "initial": "Set the AC to twenty four degrees, passenger side only.",
+    "followup": "Actually, twenty six degrees. Keep the rest the same.",
+    "perturbation": "Actually, twenty two degrees. Keep the rest the same.",
+    "changed": "temperature",
+    "retained": "zone",
+    "before": {
+      "temperature": "24",
+      "zone": "passenger"
+    },
+    "expected": {
+      "temperature": "26",
+      "zone": "passenger"
+    }
+  },
+  "engine": "ollama",
+  "model": "qwen2.5:3b",
+  "model_options": {
+    "temperature": 0,
+    "seed": 43,
+    "num_predict": 160,
+    "num_ctx": 2048
+  },
+  "system_sha256": "ce28dd284ccb0356a5674879bf1e7bcc80f9e64c5dead1701130c4db7bd27189",
+  "initial_state": {
+    "temperature": "24",
+    "zone": "passenger"
+  },
+  "initial_ok": true,
+  "source": {
+    "snr_db": 10,
+    "rate_hz": 16000,
+    "seconds": 3.321,
+    "audio_sha256": "0db3eb3fe3d8aa6c091c58308c4f215b8743c7ab9f175e842c79c882ca85500f",
+    "noise": "gaussian",
+    "noise_sha256": null,
+    "noise_seed": 42,
+    "gain": 0.9424998776546226,
+    "kind": "piper",
+    "voice": "en_US-lessac-medium",
+    "recognizer": "base",
+    "language_hint": "en",
+    "beam_size": 3
+  },
+  "results": [
+    {
+      "condition": "reference",
+      "text": "Actually, twenty six degrees. Keep the rest the same.",
+      "state": {
+        "temperature": "26",
+        "zone": "passenger"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "word_edits": 0,
+        "character_edits": 0,
+        "reference_words": 9,
+        "reference_characters": 53,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "clean",
+      "text": "Actually 26 degrees, keep the rest the same.",
+      "state": {
+        "temperature": "26",
+        "zone": "passenger"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.4444444444444444,
+        "cer": 0.22641509433962265,
+        "word_edits": 4,
+        "character_edits": 12,
+        "reference_words": 9,
+        "reference_characters": 53,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "noisy",
+      "text": "Actually, 26 degrees, keep the rest the same.",
+      "state": {
+        "temperature": "26",
+        "zone": "passenger"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.3333333333333333,
+        "cer": 0.20754716981132076,
+        "word_edits": 3,
+        "character_edits": 11,
+        "reference_words": 9,
+        "reference_characters": 53,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    }
+  ],
+  "inference_seconds": 6.54,
+  "id": "cbddede5-24b8-43e5-8a43-84830546ce8d",
+  "created_at": "2026-12-16T17:27:49.563235+00:00"
+}

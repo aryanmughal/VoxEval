@@ -1,0 +1,130 @@
+{
+  "protocol": "drive-1.0",
+  "case": {
+    "id": "music-4-english",
+    "family": "music-4",
+    "domain": "Music",
+    "language": "English",
+    "initial": "Play jazz at high volume.",
+    "followup": "Actually, low volume. Keep the rest the same.",
+    "perturbation": "Actually, high volume. Keep the rest the same.",
+    "changed": "volume",
+    "retained": "station",
+    "before": {
+      "station": "jazz",
+      "volume": "high"
+    },
+    "expected": {
+      "station": "jazz",
+      "volume": "low"
+    }
+  },
+  "engine": "ollama",
+  "model": "qwen2.5:3b",
+  "model_options": {
+    "temperature": 0,
+    "seed": 43,
+    "num_predict": 160,
+    "num_ctx": 2048
+  },
+  "system_sha256": "b397c050ee752448140f16b3de3299fc6b22273420e098ecb464c5f9cb0e1876",
+  "initial_state": {
+    "station": "jazz",
+    "volume": "high"
+  },
+  "initial_ok": true,
+  "source": {
+    "snr_db": 10,
+    "rate_hz": 16000,
+    "seconds": 3.111,
+    "audio_sha256": "914632bc3b19b5cbfcb9fe90bfd11b26994a48392c8c0870387f90605a4f98d7",
+    "noise": "gaussian",
+    "noise_sha256": null,
+    "noise_seed": 42,
+    "gain": 0.940543501362048,
+    "kind": "piper",
+    "voice": "en_US-lessac-medium",
+    "recognizer": "base",
+    "language_hint": "en",
+    "beam_size": 3
+  },
+  "results": [
+    {
+      "condition": "reference",
+      "text": "Actually, low volume. Keep the rest the same.",
+      "state": {
+        "station": "jazz",
+        "volume": "low"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "word_edits": 0,
+        "character_edits": 0,
+        "reference_words": 8,
+        "reference_characters": 45,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "clean",
+      "text": "Actually, low volume, keep the rest the same.",
+      "state": {
+        "station": "jazz",
+        "volume": "low"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.125,
+        "cer": 0.022222222222222223,
+        "word_edits": 1,
+        "character_edits": 1,
+        "reference_words": 8,
+        "reference_characters": 45,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "noisy",
+      "text": "Actually, no volume, keep the rest the same.",
+      "state": {
+        "station": "jazz",
+        "volume": null
+      },
+      "passed": false,
+      "errors": [
+        "volume"
+      ],
+      "updated": false,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.06666666666666667,
+        "word_edits": 2,
+        "character_edits": 3,
+        "reference_words": 8,
+        "reference_characters": 45,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": true,
+      "recovered": false
+    }
+  ],
+  "inference_seconds": 6.171,
+  "id": "e034d53c-7d4c-4a62-98e4-2bd8a042d235",
+  "created_at": "2026-12-16T17:29:07.713810+00:00"
+}

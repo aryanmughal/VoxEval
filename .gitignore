@@ -1,0 +1,62 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python compiled files and cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Private environment variables
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies and build files
+node_modules/
+.next/
+dist/
+build/
+
+# Local databases
+*.db
+*.sqlite3
+
+# AI model weights
+*.safetensors
+*.gguf
+*.pt
+*.pth
+
+# Generated audio recordings
+*.wav
+*.mp3
+*.webm
+
+# Private research datasets and generated reports
+datasets/raw/
+reports/generated/
+
+# Development logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Private local application database and conversation records
+/data/
+*.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/
+
+# SQLite write-ahead log files
+*.db-wal
+*.db-shm
+*.sqlite3-wal
+*.sqlite3-shm
+# Local speech research recordings
+datasets/audio_samples/
+
+# Local Piper voice models
+models/piper/

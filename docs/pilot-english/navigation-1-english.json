@@ -1,0 +1,130 @@
+{
+  "protocol": "drive-1.0",
+  "case": {
+    "id": "navigation-1-english",
+    "family": "navigation-1",
+    "domain": "Navigation",
+    "language": "English",
+    "initial": "Navigate to Pune station and avoid tolls.",
+    "followup": "Actually, Shivajinagar. Keep the rest the same.",
+    "perturbation": "Actually, Mumbai airport. Keep the rest the same.",
+    "changed": "destination",
+    "retained": "tolls",
+    "before": {
+      "destination": "Pune station",
+      "tolls": "avoid"
+    },
+    "expected": {
+      "destination": "Shivajinagar",
+      "tolls": "avoid"
+    }
+  },
+  "engine": "ollama",
+  "model": "qwen2.5:3b",
+  "model_options": {
+    "temperature": 0,
+    "seed": 43,
+    "num_predict": 160,
+    "num_ctx": 2048
+  },
+  "system_sha256": "1d2495af8191b68ab547b657b21037f53b5098d99598c99c9890cdd634ec225e",
+  "initial_state": {
+    "destination": "Pune station",
+    "tolls": "avoid"
+  },
+  "initial_ok": true,
+  "source": {
+    "snr_db": 10,
+    "rate_hz": 16000,
+    "seconds": 3.135,
+    "audio_sha256": "e3737d0928438ad7cbaa5b32d36e6df80ff2b952187c06d42415492b62792471",
+    "noise": "gaussian",
+    "noise_sha256": null,
+    "noise_seed": 42,
+    "gain": 0.9234363996985434,
+    "kind": "piper",
+    "voice": "en_US-lessac-medium",
+    "recognizer": "base",
+    "language_hint": "en",
+    "beam_size": 3
+  },
+  "results": [
+    {
+      "condition": "reference",
+      "text": "Actually, Shivajinagar. Keep the rest the same.",
+      "state": {
+        "destination": "Shivajinagar",
+        "tolls": "avoid"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "word_edits": 0,
+        "character_edits": 0,
+        "reference_words": 7,
+        "reference_characters": 47,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "clean",
+      "text": "Actually, Shivajinagar, keep the rest the same.",
+      "state": {
+        "destination": "Shivajinagar",
+        "tolls": "avoid"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.14285714285714285,
+        "cer": 0.02127659574468085,
+        "word_edits": 1,
+        "character_edits": 1,
+        "reference_words": 7,
+        "reference_characters": 47,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "noisy",
+      "text": "Actually, Chivaginiger, keep the rest the same.",
+      "state": {
+        "destination": "Pune station",
+        "tolls": "avoid"
+      },
+      "passed": false,
+      "errors": [
+        "destination"
+      ],
+      "updated": false,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.14285714285714285,
+        "cer": 0.10638297872340426,
+        "word_edits": 1,
+        "character_edits": 5,
+        "reference_words": 7,
+        "reference_characters": 47,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": true,
+      "recovered": false
+    }
+  ],
+  "inference_seconds": 6.412,
+  "id": "50d362c1-5986-472e-a792-4eef2cc670f8",
+  "created_at": "2026-12-16T17:26:41.881506+00:00"
+}

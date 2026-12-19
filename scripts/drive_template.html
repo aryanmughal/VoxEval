@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoxEval AI · Speech pilot</title>
+<style>
+*{box-sizing:border-box}html{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f3f5ff;color:#192441}
+body{margin:0;background:radial-gradient(ellipse at 85% 9%,#e4dcfc,transparent 52%),radial-gradient(ellipse at 4% 8%,#daeeff,transparent 42%);background-attachment:fixed}
+main{max-width:1040px;margin:auto;padding:48px 26px}h1{font-size:clamp(34px,5vw,54px);line-height:1.07;letter-spacing:-.055em;max-width:790px;margin:18px 0}h2{font-size:18px;margin:0 0 10px;letter-spacing:-.02em}p{color:#4d5d79;margin:8px 0}header p{max-width:780px}.tag{font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:700;color:#4847bb}section{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 16px}article,aside,details{background:#ffffffde;border:1px solid #fff;border-radius:21px;padding:20px;box-shadow:0 8px 20px #34458909}
+b{font-size:34px;letter-spacing:-.04em}small{font-size:14px;font-weight:500;letter-spacing:0;color:#51617a}.bar{width:100%;height:8px;background:#e7eaf7;border-radius:8px;margin:10px 0}.bar div{height:100%;background:linear-gradient(90deg,#296be5,#8352dc);border-radius:8px}article p{font-size:14px}aside{background:linear-gradient(115deg,#274eae,#5447cb);color:white}aside p{color:white;margin:0}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 14px}button{background:#ffffffc2;border:1px solid #cad2e6;color:#384668;border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}button[aria-pressed=true]{background:#263d8c;color:white}
+details{margin-top:7px;padding:0;border-radius:13px}summary,.cols{display:grid;grid-template-columns:1.8fr repeat(3,1fr);align-items:center;gap:6px;padding:13px 18px}summary{cursor:pointer}summary::-webkit-details-marker{display:none}summary strong:before{content:"＋ ";color:#554ac8}details[open] strong:before{content:"– "}.cols{padding-block:4px;color:#535e74;font-size:13px}span{font-size:13px;border-radius:20px;padding:3px 10px;width:max-content;font-weight:600}.pass{background:#dff6ed;color:#006147}.fail{background:#fce7ed;color:#a02946}.inner{padding:0 20px 20px}.quote{background:#eff2fd;margin-top:10px;padding:14px;border-radius:12px}footer{padding-top:25px;font-size:14px}
+@media(max-width:700px){section{grid-template-columns:1fr}main{padding:25px 13px}summary,.cols{font-size:12px;padding:10px 8px;grid-template-columns:2fr 1fr 1fr 1fr}span{font-size:12px;padding:3px 7px}article{padding:14px}b{font-size:25px}button{font-size:12px}.inner{padding:0 10px 12px}}
+</style>
+<main>
+<header><div class="tag">VoxEval AI · Drive Lab / Pilot 01</div>
+<h1>Which corrections survived the noise?</h1>
+<p>We tested {{MODEL}} on {{N}} scripted English conversations. Each second turn changes one preference and keeps another. Expand a row to see the transcript and the action side by side.</p></header>
+<section>{{CARDS}}</section>
+<aside><p>Of the {{BASE}} tasks that passed with written text, {{CLEAN}} failed with clean synthetic speech and {{LOST}} failed with added noise. A reference failure already occurs without speech recognition.</p></aside>
+<nav aria-label="Filter results">
+<button data-choice="all" aria-pressed="true">All cases</button>
+<button data-choice="loss" aria-pressed="false">Lost after speech</button>
+<button data-choice="reference" aria-pressed="false">Reference failed</button>
+<button data-choice="stable" aria-pressed="false">All three passed</button>
+</nav>
+<div class="cols"><strong>Scenario</strong><div>Text</div><div>Clean</div><div>Noisy</div></div>
+{{BODY}}
+<footer><h2>What this measures</h2>
+<p>The first request stays in text. Piper synthesizes the correction once per case. Whisper {{ASR}} transcribes the same clip before and after mixing seeded Gaussian noise at {{SNR}} dB. The model predicts two fields in a closed simulator. Both must be correct. Literal rules use the same transcripts and a hand-written vocabulary built from the templates.</p>
+<p>This is an engineering pilot with synthetic speech. The {{N}} cases share templates. No human speakers, road recordings, physical vehicle or independent lab validation were involved. Re-synthesizing audio may change the results.</p></footer>
+</main>
+<script>
+document.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("button").forEach(other=>other.setAttribute("aria-pressed",String(other===b)));
+ document.querySelectorAll("details").forEach(row=>row.hidden=b.dataset.choice!=="all" && b.dataset.choice!==row.dataset.kind);
+}));
+</script></html>

@@ -1,0 +1,128 @@
+{
+  "protocol": "drive-1.0",
+  "case": {
+    "id": "weather-2-english",
+    "family": "weather-2",
+    "domain": "Weather",
+    "language": "English",
+    "initial": "Show the weather in Delhi for tomorrow.",
+    "followup": "Actually, Pune. Keep the rest the same.",
+    "perturbation": "Actually, Mumbai. Keep the rest the same.",
+    "changed": "city",
+    "retained": "day",
+    "before": {
+      "city": "Delhi",
+      "day": "tomorrow"
+    },
+    "expected": {
+      "city": "Pune",
+      "day": "tomorrow"
+    }
+  },
+  "engine": "ollama",
+  "model": "qwen2.5:3b",
+  "model_options": {
+    "temperature": 0,
+    "seed": 43,
+    "num_predict": 160,
+    "num_ctx": 2048
+  },
+  "system_sha256": "03181c50f097df414630beb07b5c5a5a131376a8eec2e17ac27e5c674d1ea739",
+  "initial_state": {
+    "city": "Delhi",
+    "day": "tomorrow"
+  },
+  "initial_ok": true,
+  "source": {
+    "snr_db": 10,
+    "rate_hz": 16000,
+    "seconds": 2.81,
+    "audio_sha256": "d9ed40981e388aa117e390208ae3b92eaea6567d7bfbc5abb059685c19c1b8fa",
+    "noise": "gaussian",
+    "noise_sha256": null,
+    "noise_seed": 42,
+    "gain": 0.9790938356017509,
+    "kind": "piper",
+    "voice": "en_US-lessac-medium",
+    "recognizer": "base",
+    "language_hint": "en",
+    "beam_size": 3
+  },
+  "results": [
+    {
+      "condition": "reference",
+      "text": "Actually, Pune. Keep the rest the same.",
+      "state": {
+        "city": "Pune",
+        "day": "tomorrow"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "word_edits": 0,
+        "character_edits": 0,
+        "reference_words": 7,
+        "reference_characters": 39,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "clean",
+      "text": "Actually, Puna, keep the rest the same.",
+      "state": {
+        "city": "Pune",
+        "day": "tomorrow"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.14285714285714285,
+        "cer": 0.05128205128205128,
+        "word_edits": 1,
+        "character_edits": 2,
+        "reference_words": 7,
+        "reference_characters": 39,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "noisy",
+      "text": "Actually, Puno, keep the rest the same.",
+      "state": {
+        "city": "Pune",
+        "day": "tomorrow"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.14285714285714285,
+        "cer": 0.05128205128205128,
+        "word_edits": 1,
+        "character_edits": 2,
+        "reference_words": 7,
+        "reference_characters": 39,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    }
+  ],
+  "inference_seconds": 6.616,
+  "id": "e11faf66-5940-483d-afff-4e75bf3fb078",
+  "created_at": "2026-12-16T17:29:32.327566+00:00"
+}

@@ -1,0 +1,128 @@
+{
+  "protocol": "drive-1.0",
+  "case": {
+    "id": "music-2-english",
+    "family": "music-2",
+    "domain": "Music",
+    "language": "English",
+    "initial": "Play pop at high volume.",
+    "followup": "Actually, classical. Keep the rest the same.",
+    "perturbation": "Actually, jazz. Keep the rest the same.",
+    "changed": "station",
+    "retained": "volume",
+    "before": {
+      "station": "pop",
+      "volume": "high"
+    },
+    "expected": {
+      "station": "classical",
+      "volume": "high"
+    }
+  },
+  "engine": "ollama",
+  "model": "qwen2.5:3b",
+  "model_options": {
+    "temperature": 0,
+    "seed": 43,
+    "num_predict": 160,
+    "num_ctx": 2048
+  },
+  "system_sha256": "b397c050ee752448140f16b3de3299fc6b22273420e098ecb464c5f9cb0e1876",
+  "initial_state": {
+    "station": "pop",
+    "volume": "high"
+  },
+  "initial_ok": true,
+  "source": {
+    "snr_db": 10,
+    "rate_hz": 16000,
+    "seconds": 2.67,
+    "audio_sha256": "2fa34b645797fc8861488f1e9b54b35ac5ea9afe43527cd39a6c5bfe6d55e8a6",
+    "noise": "gaussian",
+    "noise_sha256": null,
+    "noise_seed": 42,
+    "gain": 0.9264964660901398,
+    "kind": "piper",
+    "voice": "en_US-lessac-medium",
+    "recognizer": "base",
+    "language_hint": "en",
+    "beam_size": 3
+  },
+  "results": [
+    {
+      "condition": "reference",
+      "text": "Actually, classical. Keep the rest the same.",
+      "state": {
+        "station": "classical",
+        "volume": "high"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "word_edits": 0,
+        "character_edits": 0,
+        "reference_words": 7,
+        "reference_characters": 44,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "clean",
+      "text": "Actually, classical, keep the rest the same.",
+      "state": {
+        "station": "classical",
+        "volume": "high"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.14285714285714285,
+        "cer": 0.022727272727272728,
+        "word_edits": 1,
+        "character_edits": 1,
+        "reference_words": 7,
+        "reference_characters": 44,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "noisy",
+      "text": "Actually, classical, keep the rest the same.",
+      "state": {
+        "station": "classical",
+        "volume": "high"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.14285714285714285,
+        "cer": 0.022727272727272728,
+        "word_edits": 1,
+        "character_edits": 1,
+        "reference_words": 7,
+        "reference_characters": 44,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    }
+  ],
+  "inference_seconds": 5.539,
+  "id": "8687ee5c-a7ed-4ba7-981c-6388ebac2aca",
+  "created_at": "2026-12-16T17:28:40.120174+00:00"
+}

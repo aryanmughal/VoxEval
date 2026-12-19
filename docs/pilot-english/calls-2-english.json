@@ -1,0 +1,132 @@
+{
+  "protocol": "drive-1.0",
+  "case": {
+    "id": "calls-2-english",
+    "family": "calls-2",
+    "domain": "Calls",
+    "language": "English",
+    "initial": "Call Ravi on the office number.",
+    "followup": "Actually, Neha. Keep the rest the same.",
+    "perturbation": "Actually, Asha. Keep the rest the same.",
+    "changed": "contact",
+    "retained": "device",
+    "before": {
+      "contact": "Ravi",
+      "device": "office"
+    },
+    "expected": {
+      "contact": "Neha",
+      "device": "office"
+    }
+  },
+  "engine": "ollama",
+  "model": "qwen2.5:3b",
+  "model_options": {
+    "temperature": 0,
+    "seed": 43,
+    "num_predict": 160,
+    "num_ctx": 2048
+  },
+  "system_sha256": "bad71e170da5de4d1f6491d848577534d499d591f31961d2dc7ee7e36bb5d180",
+  "initial_state": {
+    "contact": "Ravi",
+    "device": "office"
+  },
+  "initial_ok": true,
+  "source": {
+    "snr_db": 10,
+    "rate_hz": 16000,
+    "seconds": 2.659,
+    "audio_sha256": "d7a6001e2d63c927595bf1ed144e6438a1f96d6771575e79fce00ef4adeb7b4f",
+    "noise": "gaussian",
+    "noise_sha256": null,
+    "noise_seed": 42,
+    "gain": 0.9721644301543746,
+    "kind": "piper",
+    "voice": "en_US-lessac-medium",
+    "recognizer": "base",
+    "language_hint": "en",
+    "beam_size": 3
+  },
+  "results": [
+    {
+      "condition": "reference",
+      "text": "Actually, Neha. Keep the rest the same.",
+      "state": {
+        "contact": "Neha",
+        "device": "office"
+      },
+      "passed": true,
+      "errors": [],
+      "updated": true,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "word_edits": 0,
+        "character_edits": 0,
+        "reference_words": 7,
+        "reference_characters": 39,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": false,
+      "recovered": false
+    },
+    {
+      "condition": "clean",
+      "text": "Actually, now, keep the rest the same.",
+      "state": {
+        "contact": "Ravi",
+        "device": "office"
+      },
+      "passed": false,
+      "errors": [
+        "contact"
+      ],
+      "updated": false,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.14285714285714285,
+        "cer": 0.10256410256410256,
+        "word_edits": 1,
+        "character_edits": 4,
+        "reference_words": 7,
+        "reference_characters": 39,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": true,
+      "recovered": false
+    },
+    {
+      "condition": "noisy",
+      "text": "Actually, now, keep the rest the same.",
+      "state": {
+        "contact": "Ravi",
+        "device": "office"
+      },
+      "passed": false,
+      "errors": [
+        "contact"
+      ],
+      "updated": false,
+      "retained": true,
+      "no_speech": false,
+      "metrics": {
+        "wer": 0.14285714285714285,
+        "cer": 0.10256410256410256,
+        "word_edits": 1,
+        "character_edits": 4,
+        "reference_words": 7,
+        "reference_characters": 39,
+        "normalization": "NFC, casefold, collapsed whitespace, punctuation retained; CER includes spaces"
+      },
+      "lost": true,
+      "recovered": false
+    }
+  ],
+  "inference_seconds": 4.359,
+  "id": "10ccdf5c-40d3-4534-8c05-702c6f364fe8",
+  "created_at": "2026-12-16T17:30:12.645706+00:00"
+}
