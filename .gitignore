@@ -60,3 +60,9 @@ datasets/audio_samples/
 
 # Local Piper voice models
 models/piper/
+
+docs/
+*.ppt
+*.pptx
+*.doc
+*.docx
